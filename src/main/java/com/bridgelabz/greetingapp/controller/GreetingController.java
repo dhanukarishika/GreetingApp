@@ -45,4 +45,9 @@ public class GreetingController {
     public Map<String, String> deleteGreeting() {
         return Map.of("message", greetingService.getGreeting());
     }
+
+    @GetMapping("/{id}")
+    public Greeting getGreetingById(@PathVariable Long id) {
+        return greetingService.getGreetingById(id);
+    }
 }
