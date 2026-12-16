@@ -1,7 +1,9 @@
 package com.bridgelabz.greetingapp.controller;
 
 import com.bridgelabz.greetingapp.dto.GreetingDTO;
+import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.service.IGreetingService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
@@ -25,15 +27,13 @@ public class GreetingController {
     }
 
     @PostMapping
-    public Map<String, String> postGreeting(
+    @ResponseStatus(HttpStatus.CREATED)
+    public Greeting saveGreeting(
             @RequestBody(required = false) GreetingDTO dto) {
 
-        String message = dto == null
-                ? greetingService.getGreeting()
-                : greetingService.getGreeting(
-                        dto.firstName(), dto.lastName());
-
-        return Map.of("message", message);
+        return greetingService.saveGreeting(
+                dto == null ? null : dto.firstName(),
+                dto == null ? null : dto.lastName());
     }
 
     @PutMapping

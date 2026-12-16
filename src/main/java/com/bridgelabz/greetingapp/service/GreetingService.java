@@ -1,9 +1,17 @@
 package com.bridgelabz.greetingapp.service;
 
+import com.bridgelabz.greetingapp.model.Greeting;
+import com.bridgelabz.greetingapp.repository.GreetingRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class GreetingService implements IGreetingService {
+
+    private final GreetingRepository greetingRepository;
+
+    public GreetingService(GreetingRepository greetingRepository) {
+        this.greetingRepository = greetingRepository;
+    }
 
     @Override
     public String getGreeting() {
@@ -21,5 +29,15 @@ public class GreetingService implements IGreetingService {
         return fullName.isEmpty()
                 ? "Hello World"
                 : "Hello " + fullName;
+    }
+
+    @Override
+    public Greeting saveGreeting(String firstName, String lastName) {
+
+        String message = getGreeting(firstName, lastName);
+
+        Greeting greeting = new Greeting(message);
+
+        return greetingRepository.save(greeting);
     }
 }
