@@ -1,6 +1,7 @@
 package com.bridgelabz.greetingapp.service;
 
 import com.bridgelabz.greetingapp.model.Greeting;
+import java.util.List;
 
 public interface IGreetingService {
 
@@ -11,4 +12,6 @@ public interface IGreetingService {
     Greeting saveGreeting(String firstName, String lastName);
 
     Greeting getGreetingById(Long id);
+
+    List<Greeting> getAllGreetings();
 }

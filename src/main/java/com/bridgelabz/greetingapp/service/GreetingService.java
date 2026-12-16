@@ -3,6 +3,7 @@ package com.bridgelabz.greetingapp.service;
 import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.repository.GreetingRepository;
 import org.springframework.stereotype.Service;
+import java.util.List;
 import com.bridgelabz.greetingapp.exception.GreetingNotFoundException;
 
 @Service
@@ -46,5 +47,10 @@ public class GreetingService implements IGreetingService {
     public Greeting getGreetingById(Long id) {
         return greetingRepository.findById(id)
                 .orElseThrow(() -> new GreetingNotFoundException(id));
+    }
+
+    @Override
+    public List<Greeting> getAllGreetings() {
+        return greetingRepository.findAll();
     }
 }
