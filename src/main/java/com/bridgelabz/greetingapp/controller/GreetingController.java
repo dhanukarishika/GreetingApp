@@ -1,5 +1,6 @@
 package com.bridgelabz.greetingapp.controller;
 
+import com.bridgelabz.greetingapp.dto.GreetingDTO;
 import com.bridgelabz.greetingapp.service.IGreetingService;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
@@ -15,13 +16,24 @@ public class GreetingController {
     }
 
     @GetMapping
-    public Map<String, String> getGreeting() {
-        return Map.of("message", greetingService.getGreeting());
+    public Map<String, String> getGreeting(
+            @RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String lastName) {
+
+        return Map.of("message",
+                greetingService.getGreeting(firstName, lastName));
     }
 
     @PostMapping
-    public Map<String, String> postGreeting() {
-        return Map.of("message", greetingService.getGreeting());
+    public Map<String, String> postGreeting(
+            @RequestBody(required = false) GreetingDTO dto) {
+
+        String message = dto == null
+                ? greetingService.getGreeting()
+                : greetingService.getGreeting(
+                        dto.firstName(), dto.lastName());
+
+        return Map.of("message", message);
     }
 
     @PutMapping
