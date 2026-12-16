@@ -63,4 +63,10 @@ public class GreetingService implements IGreetingService {
 
         return greetingRepository.save(greeting);
     }
+
+    @Override
+    public void deleteGreeting(Long id) {
+        Greeting greeting = getGreetingById(id);
+        greetingRepository.delete(greeting);
+    }
 }

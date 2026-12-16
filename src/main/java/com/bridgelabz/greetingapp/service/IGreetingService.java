@@ -16,4 +16,6 @@ public interface IGreetingService {
     List<Greeting> getAllGreetings();
 
     Greeting updateGreeting(Long id, String firstName, String lastName);
+
+    void deleteGreeting(Long id);
 }
