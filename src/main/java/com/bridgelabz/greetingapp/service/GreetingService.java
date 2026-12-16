@@ -53,4 +53,14 @@ public class GreetingService implements IGreetingService {
     public List<Greeting> getAllGreetings() {
         return greetingRepository.findAll();
     }
+
+    @Override
+    public Greeting updateGreeting(Long id, String firstName, String lastName) {
+
+        Greeting greeting = getGreetingById(id);
+
+        greeting.setMessage(getGreeting(firstName, lastName));
+
+        return greetingRepository.save(greeting);
+    }
 }
