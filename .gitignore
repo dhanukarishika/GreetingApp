@@ -10,3 +10,5 @@ target/
 *.mv.db
 *.trace.db
 .env
+
+/data/
