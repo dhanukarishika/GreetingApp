@@ -65,4 +65,10 @@ public class GreetingController {
         return greetingService.updateGreeting(
                 id, dto.firstName(), dto.lastName());
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGreeting(@PathVariable Long id) {
+        greetingService.deleteGreeting(id);
+    }
 }
