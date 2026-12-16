@@ -56,4 +56,13 @@ public class GreetingController {
     public List<Greeting> getAllGreetings() {
         return greetingService.getAllGreetings();
     }
+
+    @PutMapping("/{id}")
+    public Greeting updateGreeting(
+            @PathVariable Long id,
+            @RequestBody GreetingDTO dto) {
+
+        return greetingService.updateGreeting(
+                id, dto.firstName(), dto.lastName());
+    }
 }
