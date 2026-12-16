@@ -9,4 +9,6 @@ public interface IGreetingService {
     String getGreeting(String firstName, String lastName);
 
     Greeting saveGreeting(String firstName, String lastName);
+
+    Greeting getGreetingById(Long id);
 }
